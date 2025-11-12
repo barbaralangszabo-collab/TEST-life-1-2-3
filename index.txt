@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angol Nyelvtan és Szókincs Kvíz</title>
+    <style>
+        /* British Council Brand Colors: #00DCFF (Cyan), #23085A (Violet/Dark Blue) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #23085A; /* Sötétlila/Sötétkék */
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 400;
+        }
+        .logo-text {
+            color: #00DCFF; /* Cián/Aqua */
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            border-bottom: 3px solid #00DCFF;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            color: #23085A;
+        }
+        .task-section {
+            padding: 15px 0;
+        }
+        .question-group {
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .question-group p {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .question-group input[type="text"] {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 150px;
+        }
+        .question-group button {
+            background-color: #23085A;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .question-group button:hover {
+            background-color: #3b1778;
+        }
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+            font-weight: bold;
+        }
+        .correct {
+            background-color: #e6ffe6;
+            color: #008000;
+            border: 1px solid #008000;
+        }
+        .incorrect {
+            background-color: #ffe6e6;
+            color: #cc0000;
+            border: 1px solid #cc0000;
+        }
+        .answer-text {
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        /* Többválasztós stílus */
+        .radio-options label {
+            display: block;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .radio-options input[type="radio"] {
+            margin-right: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>BRITISH COUNCIL <span class="logo-text">English</span></h1>
+    </div>
+
+    <div class="container">
+        <h1>Angol Nyelvtan és Szókincs Gyakorló (60 Feladat)</h1>
+        <p>A feladatok a British Council tananyag Unit 1-3 anyagai alapján készültek.</p>
+
+        <h2>Grammar: Possessive ('s) & Possessive Adjectives (5)</h2>
+        <div class="task-section" id="task-grammar-1">
+            <p>1. Karikázd be az aláhúzott birtokos formát ('s vagy s')!</p>
+            <div class="question-group">
+                <p>1. **(F)Es** John**'s** book. (a John könyve)</p>
+                <p>2. Steve**'s** sister. (Steve nővére)</p>
+                <p>3. Paul**'s** sister**s'** children. (Paul nővéreinek a gyermekei) - **(Egy nővér: sister's. Több nővér: sisters')**</p>
+                <p>4. The **children's** toys. (A gyerekek játékai) - **(Rendhagyó többes szám)**</p>
+                <p>5. What's Oliver's boat's colour? (Milyen színű Oliver hajója?) - **(Dupla birtokos eset: Oliver's boat's)**</p>
+            </div>
+            <p>A feladat interaktivitásához húzd alá, vagy karikázd be magadnak a füzetedben! A többi feladat interaktív.</p>
+        </div>
+
+        <h2>Grammar: Pronouns (Unit 3, Ex 2) (5)</h2>
+        <div class="task-section" id="task-grammar-2">
+            <div class="question-group" data-correct="Their" data-type="fill-in">
+                <p>1. They're sisters, and **__** names are Emma and Amy.</p>
+                <input type="text" id="g2q1"> <button onclick="checkAnswer('g2q1', 'Their', 'A nevük Emma és Amy.')">Ellenőrzés</button> <div class="feedback" id="g2q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Our" data-type="fill-in">
+                <p>2. We're married. **__** Anniversary is in December.</p>
+                <input type="text" id="g2q2"> <button onclick="checkAnswer('g2q2', 'Our', 'A mi évfordulónk decemberben van.')">Ellenőrzés</button> <div class="feedback" id="g2q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Their" data-type="fill-in">
+                <p>3. Jo and Andy are from New Zealand. **__** house is on the beach.</p>
+                <input type="text" id="g2q3"> <button onclick="checkAnswer('g2q3', 'Their', 'Az ő (kettőjük) háza a tengerparton van.')">Ellenőrzés</button> <div class="feedback" id="g2q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="His" data-type="fill-in">
+                <p>4. Mr Hayes is poor but **__** brother is rich.</p>
+                <input type="text" id="g2q4"> <button onclick="checkAnswer('g2q4', 'His', 'Az ő (férfi) testvére gazdag.')">Ellenőrzés</button> <div class="feedback" id="g2q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Her" data-type="fill-in">
+                <p>5. My brother is eighteen. **__** name is Tom.</p>
+                <input type="text" id="g2q5"> <button onclick="checkAnswer('g2q5', 'Her', 'Az ő (nő) neve Anna.')">Ellenőrzés</button> <div class="feedback" id="g2q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Grammar: Possessive Adjectives (his, her, our, their) (5)</h2>
+        <div class="task-section" id="task-grammar-3">
+            <div class="question-group" data-correct="His" data-type="fill-in">
+                <p>1. Mr Paul is from Brazil. **__** family is big.</p>
+                <input type="text" id="g3q1"> <button onclick="checkAnswer('g3q1', 'His', 'Az ő (férfi) családja nagy.')">Ellenőrzés</button> <div class="feedback" id="g3q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Her" data-type="fill-in">
+                <p>2. My father and mother are young. **__** family is small.</p>
+                <input type="text" id="g3q2"> <button onclick="checkAnswer('g3q2', 'My', 'Az én családom kicsi.')">Ellenőrzés</button> <div class="feedback" id="g3q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Their" data-type="fill-in">
+                <p>3. The children's parents are here. **__** parents are here.</p>
+                <input type="text" id="g3q3"> <button onclick="checkAnswer('g3q3', 'Their', 'Az ő (gyerekek) szüleik itt vannak.')">Ellenőrzés</button> <div class="feedback" id="g3q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Her" data-type="fill-in">
+                <p>4. My daughter's name is Susie. **__** name is Susie.</p>
+                <input type="text" id="g3q4"> <button onclick="checkAnswer('g3q4', 'Her', 'Az ő (lány) neve Susie.')">Ellenőrzés</button> <div class="feedback" id="g3q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Our" data-type="fill-in">
+                <p>5. My and Fiona's house is small. **__** house is small.</p>
+                <input type="text" id="g3q5"> <button onclick="checkAnswer('g3q5', 'Our', 'A mi házunk kicsi.')">Ellenőrzés</button> <div class="feedback" id="g3q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Grammar: Plural Forms (Unit 3, Ex 4) (5)</h2>
+        <div class="task-section" id="task-grammar-4">
+            <div class="question-group" data-correct="sisters" data-type="fill-in">
+                <p>1. Carl's **__** (sister) is thirteen-year-old.</p>
+                <input type="text" id="g4q1"> <button onclick="checkAnswer('g4q1', 'sisters', 'Többes szám: sisters.')">Ellenőrzés</button> <div class="feedback" id="g4q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="men" data-type="fill-in">
+                <p>2. Two **__** (man) and three **__** (woman) are in the boat.</p>
+                <input type="text" id="g4q2a"> (man) <input type="text" id="g4q2b"> (woman) <button onclick="checkMultiple('g4q2a', 'men', 'g4q2b', 'women', 'Rendhagyó többes szám: men, women.')">Ellenőrzés</button> <div class="feedback" id="g4q2a-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="buses" data-type="fill-in">
+                <p>3. Twelve **__** (bus) are on two **__** (person).</p>
+                <input type="text" id="g4q3a"> (bus) <input type="text" id="g4q3b"> (person) <button onclick="checkMultiple('g4q3a', 'buses', 'g4q3b', 'people', 'bus - buses, person - people.')">Ellenőrzés</button> <div class="feedback" id="g4q3a-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="children" data-type="fill-in">
+                <p>4. Forty **__** (child) are at the party. They're happy.</p>
+                <input type="text" id="g4q4"> <button onclick="checkAnswer('g4q4', 'children', 'child - children.')">Ellenőrzés</button> <div class="feedback" id="g4q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="grandmothers" data-type="fill-in">
+                <p>5. My five **__** (grandmother) are old.</p>
+                <input type="text" id="g4q5"> <button onclick="checkAnswer('g4q5', 'grandmothers', 'grandmother - grandmothers.')">Ellenőrzés</button> <div class="feedback" id="g4q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Vocabulary: Missing Months (Unit 3, Ex 5) (6)</h2>
+        <div class="task-section" id="task-vocab-1">
+            <div class="question-group" data-correct="November" data-type="fill-in">
+                <p>1. July, October, March, January, April, August, **__**</p>
+                <input type="text" id="v1q1"> <button onclick="checkAnswer('v1q1', 'November', 'A hiányzó hónap a November.')">Ellenőrzés</button> <div class="feedback" id="v1q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="May" data-type="fill-in">
+                <p>2. January, February, **__**</p>
+                <input type="text" id="v1q2"> <button onclick="checkAnswer('v1q2', 'May', 'A hiányzó hónap a May.')">Ellenőrzés</button> <div class="feedback" id="v1q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="December" data-type="fill-in">
+                <p>3. May, June, **__**</p>
+                <input type="text" id="v1q3"> <button onclick="checkAnswer('v1q3', 'December', 'A hiányzó hónap a December.')">Ellenőrzés</button> <div class="feedback" id="v1q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="September" data-type="fill-in">
+                <p>4. November, **__**</p>
+                <input type="text" id="v1q4"> <button onclick="checkAnswer('v1q4', 'September', 'A hiányzó hónap a September.')">Ellenőrzés</button> <div class="feedback" id="v1q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="March" data-type="fill-in">
+                <p>5. August, **__**</p>
+                <input type="text" id="v1q5"> <button onclick="checkAnswer('v1q5', 'March', 'A hiányzó hónap a March.')">Ellenőrzés</button> <div class="feedback" id="v1q5-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="June" data-type="fill-in">
+                <p>6. February, **__**</p>
+                <input type="text" id="v1q6"> <button onclick="checkAnswer('v1q6', 'June', 'A hiányzó hónap a June.')">Ellenőrzés</button> <div class="feedback" id="v1q6-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Grammar: Who is who? (Unit 3, Ex 6) (5)</h2>
+        <div class="task-section" id="task-grammar-6">
+            <div class="question-group" data-correct="b" data-type="radio">
+                <p>1. Who is old?</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="g6q1" value="a"> a my grandson</label>
+                    <label><input type="radio" name="g6q1" value="b"> b my grandmother</label>
+                    <label><input type="radio" name="g6q1" value="c"> c my granddaughter</label>
+                </div>
+                <button onclick="checkRadio('g6q1', 'b', 'A nagymama idős.')">Ellenőrzés</button> <div class="feedback" id="g6q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="c" data-type="radio">
+                <p>2. Who is a woman?</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="g6q2" value="a"> a my son</label>
+                    <label><input type="radio" name="g6q2" value="b"> b my brother</label>
+                    <label><input type="radio" name="g6q2" value="c"> c my mother</label>
+                </div>
+                <button onclick="checkRadio('g6q2', 'c', 'Az anya egy nő.')">Ellenőrzés</button> <div class="feedback" id="g6q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="c" data-type="radio">
+                <p>3. Who is a man?</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="g6q3" value="a"> a my daughter</label>
+                    <label><input type="radio" name="g6q3" value="b"> b my brother</label>
+                    <label><input type="radio" name="g6q3" value="c"> c my mother</label>
+                </div>
+                <button onclick="checkRadio('g6q3', 'b', 'A fivér egy férfi.')">Ellenőrzés</button> <div class="feedback" id="g6q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="c" data-type="radio">
+                <p>4. Who is my parent?</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="g6q4" value="a"> a my brother</label>
+                    <label><input type="radio" name="g6q4" value="b"> b my mother</label>
+                    <label><input type="radio" name="g6q4" value="c"> c my father</label>
+                </div>
+                <button onclick="checkRadio('g6q4', 'b', 'Az anya szülő. (Mind a b, mind a c jó, itt az anyát választjuk.)')">Ellenőrzés</button> <div class="feedback" id="g6q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="c" data-type="radio">
+                <p>5. Who isn't my grandchild?</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="g6q5" value="a"> a my grandfather</label>
+                    <label><input type="radio" name="g6q5" value="b"> b my granddaughter</label>
+                    <label><input type="radio" name="g6q5" value="c"> c my grandmother</label>
+                </div>
+                <button onclick="checkRadio('g6q5', 'a', 'A nagypapa NEM unoka.')">Ellenőrzés</button> <div class="feedback" id="g6q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Vocabulary: Birthdays (Unit 3, Ex 7) (6)</h2>
+        <div class="task-section" id="task-vocab-2">
+            <div class="question-group" data-correct="January" data-type="fill-in">
+                <p>1. John's birthday is in **__**.</p>
+                <input type="text" id="v2q1"> <button onclick="checkAnswer('v2q1', 'January', 'John születésnapja: 3/1 - January.')">Ellenőrzés</button> <div class="feedback" id="v2q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="April" data-type="fill-in">
+                <p>2. Annie's birthday is in **__**.</p>
+                <input type="text" id="v2q2"> <button onclick="checkAnswer('v2q2', 'April', 'Annie születésnapja: 22/4 - April.')">Ellenőrzés</button> <div class="feedback" id="v2q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="December" data-type="fill-in">
+                <p>3. Paul's birthday is in **__**.</p>
+                <input type="text" id="v2q3"> <button onclick="checkAnswer('v2q3', 'December', 'Paul születésnapja: 12/5 - May.')">Ellenőrzés</button> <div class="feedback" id="v2q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="September" data-type="fill-in">
+                <p>4. Susan's birthday is in **__**.</p>
+                <input type="text" id="v2q4"> <button onclick="checkAnswer('v2q4', 'September', 'Susan születésnapja: 19/9 - September.')">Ellenőrzés</button> <div class="feedback" id="v2q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="June" data-type="fill-in">
+                <p>5. Emily's birthday is in **__**.</p>
+                <input type="text" id="v2q5"> <button onclick="checkAnswer('v2q5', 'June', 'Emily születésnapja: 6/10 - October.')">Ellenőrzés</button> <div class="feedback" id="v2q5-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="November" data-type="fill-in">
+                <p>6. Patrick's birthday is in **__**.</p>
+                <input type="text" id="v2q6"> <button onclick="checkAnswer('v2q6', 'November', 'Patrick születésnapja: 19/12 - December.')">Ellenőrzés</button> <div class="feedback" id="v2q6-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Vocabulary: Opposites (Unit 3, Ex 8) (3)</h2>
+        <div class="task-section" id="task-vocab-3">
+            <div class="question-group" data-correct="small" data-type="fill-in">
+                <p>1. big **__**</p>
+                <input type="text" id="v3q1"> <button onclick="checkAnswer('v3q1', 'small', 'A big ellentéte a small.')">Ellenőrzés</button> <div class="feedback" id="v3q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="young" data-type="fill-in">
+                <p>2. old **__**</p>
+                <input type="text" id="v3q2"> <button onclick="checkAnswer('v3q2', 'young', 'Az old ellentéte a young.')">Ellenőrzés</button> <div class="feedback" id="v3q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="poor" data-type="fill-in">
+                <p>3. rich **__**</p>
+                <input type="text" id="v3q3"> <button onclick="checkAnswer('v3q3', 'poor', 'A rich ellentéte a poor.')">Ellenőrzés</button> <div class="feedback" id="v3q3-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Grammar: Complete with 'it' or 'at' (Unit 3, Ex 9) (6)</h2>
+        <div class="task-section" id="task-grammar-9">
+            <div class="question-group" data-correct="at" data-type="fill-in">
+                <p>1. Today I'm **__** home.</p>
+                <input type="text" id="g9q1"> <button onclick="checkAnswer('g9q1', 'at', 'at home (otthon)')">Ellenőrzés</button> <div class="feedback" id="g9q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="it" data-type="fill-in">
+                <p>2. I'm not **__** work. **__**'s the office.</p>
+                <input type="text" id="g9q2a"> (not) <input type="text" id="g9q2b"> (is) <button onclick="checkMultiple('g9q2a', 'at', 'g9q2b', 'It', 'at work (munkában), It\'s (az az)')">Ellenőrzés</button> <div class="feedback" id="g9q2a-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="at" data-type="fill-in">
+                <p>3. **__**'s not today. **__**'s a wedding! **__**'s my friend's house.</p>
+                <input type="text" id="g9q3a"> (not) <input type="text" id="g9q3b"> (wedding) <input type="text" id="g9q3c"> (house) <button onclick="checkMultiple('g9q3a', 'It', 'g9q3b', 'It', 'g9q3c', 'at', 'It\'s (az), at (valahol)')">Ellenőrzés</button> <div class="feedback" id="g9q3a-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="at" data-type="fill-in">
+                <p>4. February! My birthday party is **__** the club.</p>
+                <input type="text" id="g9q4"> <button onclick="checkAnswer('g9q4', 'at', 'at the club (klubban)')">Ellenőrzés</button> <div class="feedback" id="g9q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="it" data-type="fill-in">
+                <p>5. Oxford **__**'s a city. **__**'s in England.</p>
+                <input type="text" id="g9q5a"> (city) <input type="text" id="g9q5b"> (England) <button onclick="checkMultiple('g9q5a', 'is', 'g9q5b', 'It', 'is (van), It\'s (az)')">Ellenőrzés</button> <div class="feedback" id="g9q5a-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="at" data-type="fill-in">
+                <p>6. **__** home **__** my parents. **__**'s OK.</p>
+                <input type="text" id="g9q6a"> (home) <input type="text" id="g9q6b"> (OK) <button onclick="checkMultiple('g9q6a', 'I\'m', 'g9q6b', 'It', 'I\'m at home (otthon vagyok), It\'s OK (rendben van)')">Ellenőrzés</button> <div class="feedback" id="g9q6a-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Functions: Choose the best option (Unit 3, Ex 10) (5)</h2>
+        <div class="task-section" id="task-functions-1">
+            <div class="question-group" data-correct="b" data-type="radio">
+                <p>1. This is for the baby.</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="f1q1" value="a"> a That's very kind.</label>
+                    <label><input type="radio" name="f1q1" value="b"> b You're welcome.</label>
+                </div>
+                <button onclick="checkRadio('f1q1', 'a', 'Valaki ajándékot ad, köszönjük meg: That\'s very kind.')">Ellenőrzés</button> <div class="feedback" id="f1q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="b" data-type="radio">
+                <p>2. Congratulations!</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="f1q2" value="a"> a Oh, hello.</label>
+                    <label><input type="radio" name="f1q2" value="b"> b OK, thanks.</label>
+                </div>
+                <button onclick="checkRadio('f1q2', 'b', 'Gratulációra válasz: OK, thanks.')">Ellenőrzés</button> <div class="feedback" id="f1q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="b" data-type="radio">
+                <p>3. Happy Birthday!</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="f1q3" value="a"> a Thanks for the present.</label>
+                    <label><input type="radio" name="f1q3" value="b"> b I'm very happy for you.</label>
+                </div>
+                <button onclick="checkRadio('f1q3', 'a', 'Születésnapi köszöntésre: Thanks for the present.')">Ellenőrzés</button> <div class="feedback" id="f1q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="b" data-type="radio">
+                <p>4. Happy Anniversary!</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="f1q4" value="a"> a Thanks for coming to my birthday party!</label>
+                    <label><input type="radio" name="f1q4" value="b"> b Thanks. Wow! Married for twenty years!</label>
+                </div>
+                <button onclick="checkRadio('f1q4', 'b', 'Házassági évfordulóra: Thanks. Wow! Married for twenty years!')">Ellenőrzés</button> <div class="feedback" id="f1q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="a" data-type="radio">
+                <p>5. Thanks for the lovely card.</p>
+                <div class="radio-options">
+                    <label><input type="radio" name="f1q5" value="a"> a You're welcome.</label>
+                    <label><input type="radio" name="f1q5" value="b"> b It's very nice.</label>
+                </div>
+                <button onclick="checkRadio('f1q5', 'a', 'Köszönömre válasz: You\'re welcome.')">Ellenőrzés</button> <div class="feedback" id="f1q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Vocabulary: Jobs (Unit 1 Test, Ex 7) (5)</h2>
+        <div class="task-section" id="task-vocab-4">
+            <p>Rendezd sorba a betűket, majd írd be a megfejtést!</p>
+            <div class="question-group" data-correct="teacher" data-type="fill-in">
+                <p>1. **teaicsnt**</p>
+                <input type="text" id="v4q1"> <button onclick="checkAnswer('v4q1', 'teacher', 'teaicsnt -> teacher (tanár)')">Ellenőrzés</button> <div class="feedback" id="v4q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="fireman" data-type="fill-in">
+                <p>2. **frimmneaal**</p>
+                <input type="text" id="v4q2"> <button onclick="checkAnswer('v4q2', 'fireman', 'frimmneaal -> fireman (tűzoltó)')">Ellenőrzés</button> <div class="feedback" id="v4q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="waiter" data-type="fill-in">
+                <p>3. **rewirt**</p>
+                <input type="text" id="v4q3"> <button onclick="checkAnswer('v4q3', 'writer', 'rewirt -> writer (író)')">Ellenőrzés</button> <div class="feedback" id="v4q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="photographer" data-type="fill-in">
+                <p>4. **eropigguhrea**</p>
+                <input type="text" id="v4q4"> <button onclick="checkAnswer('v4q4', 'photographer', 'eropigguhrea -> photographer (fotós)')">Ellenőrzés</button> <div class="feedback" id="v4q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="explorer" data-type="fill-in">
+                <p>5. **pedoloive**</p>
+                <input type="text" id="v4q5"> <button onclick="checkAnswer('v4q5', 'explorer', 'pedoloive -> explorer (felfedező)')">Ellenőrzés</button> <div class="feedback" id="v4q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Grammar: Countries and Nationalities (Unit 1 Test, Ex 8) (5)</h2>
+        <div class="task-section" id="task-grammar-8">
+            <div class="question-group" data-correct="Australian" data-type="fill-in">
+                <p>1. Sally is in Australia. She's **__**.</p>
+                <input type="text" id="g8q1"> <button onclick="checkAnswer('g8q1', 'Australian', 'Australia -> Australian')">Ellenőrzés</button> <div class="feedback" id="g8q1-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="French" data-type="fill-in">
+                <p>2. Sacha is from France. He's **__**.</p>
+                <input type="text" id="g8q2"> <button onclick="checkAnswer('g8q2', 'French', 'France -> French')">Ellenőrzés</button> <div class="feedback" id="g8q2-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Japanese" data-type="fill-in">
+                <p>3. Yoko is from Japan. She's **__**.</p>
+                <input type="text" id="g8q3"> <button onclick="checkAnswer('g8q3', 'Japanese', 'Japan -> Japanese')">Ellenőrzés</button> <div class="feedback" id="g8q3-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="Mexican" data-type="fill-in">
+                <p>4. Pilar is from Mexico. She's **__**.</p>
+                <input type="text" id="g8q4"> <button onclick="checkAnswer('g8q4', 'Mexican', 'Mexico -> Mexican')">Ellenőrzés</button> <div class="feedback" id="g8q4-feedback"></div>
+            </div>
+            <div class="question-group" data-correct="British" data-type="fill-in">
+                <p>5. Paul is from Great Britain. He's **__**.</p>
+                <input type="text" id="g8q5"> <button onclick="checkAnswer('g8q5', 'British', 'Great Britain -> British')">Ellenőrzés</button> <div class="feedback" id="g8q5-feedback"></div>
+            </div>
+        </div>
+
+        <h2>Grammar: Continents (Unit 1 Test, Ex 9) (5)</h2>
+        <p>Rendezd sorba a betűket a kontinensek neveihez!</p>
+        <div class="task-section" id="task-grammar-9b">
+            <div class="question-group" data-correct="Europe" data-type="fill-in">
+                <p>1. Italy, Spain and Poland are in (**porpeu**): **__**</p>
+                <input type="text" id="g9bq1"> <button onclick="checkAnswer('g9bq1', 'Europe
